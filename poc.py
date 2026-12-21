@@ -766,6 +766,12 @@ def start_tls_listener(lhost, lport):
     time.sleep(0.5)
     if proc.poll() is not None:
         stderr = proc.stderr.read() if proc.stderr else ""
+        for path in (cert_path, key_path):
+            if os.path.exists(path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    pass
         raise Wp2ShellError(f"listener bind failed: {stderr}")
     _LISTENER_STATE["proc"] = proc
     _LISTENER_STATE["cert"] = cert_path
